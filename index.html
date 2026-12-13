@@ -184,7 +184,7 @@
       border-bottom-color: var(--ink-primary);
     }
 
-    /* Grid Katalog Produk (Tata Letak Majalah Asimetris: Foto Kiri, Teks Serif Kanan) */
+    /* Grid Katalog Produk */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
@@ -1013,13 +1013,15 @@
       </div>
 
       <div class="pl-group">
-        <h4>D'Jiwa Donut — Medium Favorite (Glaze & Topping)</h4>
+        <h4>D'Jiwa Donut — Medium Favorite & Mix</h4>
         <div class="pl-row"><span>1 Pcs</span><strong>Rp 4.500</strong></div>
-        <div class="pl-row"><span>3 Pcs</span><strong>Rp 13.000</strong></div>
-        <div class="pl-row"><span>4 Pcs</span><strong>Rp 17.500</strong></div>
+        <div class="pl-row"><span>3 Pcs (Glaze & Topping)</span><strong>Rp 13.000</strong></div>
+        <div class="pl-row"><span>3 Pcs (Mix 3 Rasa)</span><strong>Rp 15.000</strong></div>
+        <div class="pl-row"><span>3 Pcs (Strawberry & Glaze / Oreo)</span><strong>Rp 16.500</strong></div>
+        <div class="pl-row"><span>4 Pcs (Mix Premium)</span><strong>Rp 19.500</strong></div>
         <div class="pl-row"><span>6 Pcs</span><strong>Rp 25.000</strong></div>
         <div class="pl-row"><span>9 Pcs</span><strong>Rp 39.000</strong></div>
-        <div class="pl-row"><span>12 Pcs (Lusinan)</span><strong>Rp 50.000</strong></div>
+        <div class="pl-row"><span>12 Pcs (Box Lusinan)</span><strong>Rp 55.000</strong></div>
       </div>
 
       <div class="pl-group">
@@ -1169,11 +1171,13 @@
     ];
 
     const paketDonatFavorite = [
-      { nama: "Isi 3 Pcs", harga: 13000 },
-      { nama: "Isi 4 Pcs", harga: 17500 },
+      { nama: "Isi 3 Pcs (Glaze & Topping)", harga: 13000 },
+      { nama: "Isi 3 Pcs (Mix 3 Rasa)", harga: 15000 },
+      { nama: "Isi 3 Pcs (Strawberry & Glaze/Oreo)", harga: 16500 },
+      { nama: "Isi 4 Pcs (Mix Premium)", harga: 19500 },
       { nama: "Isi 6 Pcs", harga: 25000 },
       { nama: "Isi 9 Pcs", harga: 39000 },
-      { nama: "Isi 12 Pcs (Lusinan)", harga: 50000 },
+      { nama: "Isi 12 Pcs (Lusinan)", harga: 55000 },
       { nama: "Satuan (1 Pcs)", harga: 4500 }
     ];
 
@@ -1324,11 +1328,11 @@
         tipeModal: "donat",
         badgeInfo: "Keep H-1",
         varianList: paketDonatFavorite,
-        varianDefault: 4,
+        varianDefault: 6,
         petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box besar isi 12 donat aneka rasa.",
         nama: "Donat Box Lusinan (Isi 12)",
         deskripsi: "Box besar isi 12 donat kentang lembut mix rasa glaze, keju, almond, hingga custard buah.",
-        harga: 50000,
+        harga: 55000,
         gambar: "IMG-20261213-WA0017.jpg",
         status: "aktif"
       },
@@ -1339,11 +1343,11 @@
         tipeModal: "donat",
         badgeInfo: "Keep H-1",
         varianList: paketDonatFavorite,
-        varianDefault: 1,
+        varianDefault: 3,
         petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box isi 4 pcs varian favorit.",
         nama: "Donat Mix Premium (Isi 4)",
-        deskripsi: "Box isi 4 pcs: Mangga Custard, Strawberry Custard, Choco Bar, dan Tiramisu Drizzle.",
-        harga: 17500,
+        deskripsi: "Box isi 4 pcs: Mangga Custard, Strawberry Custard, Choco Bar, dan milk powder coklat stroberi.",
+        harga: 19500,
         gambar: "IMG-20261213-WA0019.jpg",
         status: "aktif"
       },
@@ -1384,11 +1388,11 @@
         tipeModal: "donat",
         badgeInfo: "Keep H-1",
         varianList: paketDonatFavorite,
-        varianDefault: 0,
+        varianDefault: 1,
         petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs mix rasa.",
         nama: "Donat Mix 3 Rasa (Isi 3)",
         deskripsi: "Isi 3 pcs: Mangga Custard, Tiramisu Choco Drizzle, dan Greentea Almond.",
-        harga: 13000,
+        harga: 15000,
         gambar: "IMG-20261213-WA0023.jpg",
         status: "aktif"
       },
@@ -1414,11 +1418,11 @@
         tipeModal: "donat",
         badgeInfo: "Keep H-1",
         varianList: paketDonatFavorite,
-        varianDefault: 0,
+        varianDefault: 2,
         petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs.",
         nama: "Donat Strawberry & Glaze (Isi 3)",
         deskripsi: "Isi 3 pcs: 2 Strawberry Custard dan 1 Glaze Karamel Sprinkle.",
-        harga: 13000,
+        harga: 16500,
         gambar: "IMG-20261213-WA0018.jpg",
         status: "aktif"
       },
@@ -1429,11 +1433,11 @@
         tipeModal: "donat",
         badgeInfo: "Keep H-1",
         varianList: paketDonatFavorite,
-        varianDefault: 0,
+        varianDefault: 2,
         petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs.",
         nama: "Donat Strawberry & Oreo Crumbs (Isi 3)",
         deskripsi: "Isi 3 pcs: 2 Custard Stroberi Segar dan 1 White Glaze Oreo Crumbs.",
-        harga: 13000,
+        harga: 16500,
         gambar: "IMG-20261213-WA0030.jpg",
         status: "aktif"
       },
@@ -1558,10 +1562,12 @@
     let daftarProduk = [...daftarProdukDefault];
 
     const toppingFreeBrownies = [
-      "Keju Parut", "Keju Slice", "Mesies Coklat", "Chococips",
-      "Almond", "Redvelvet Crumbs", "Kacang", "Oreo Crumbs",
+      "Keju Parut", "Keju Slice", "Coklat Slice", "Coklat Parut",
+      "Mesies Coklat", "Chococips", "Choco Ball", "Almond",
+      "Redvelvet Crumbs", "Matcha Crumbs", "Kacang", "Oreo Crumbs",
       "Choco Filling", "Oreo", "Biskuit Bola Coklat",
-      "Sari Gandum Coklat", "Yuppy", "Beng Beng", "Glaze"
+      "Sari Gandum Coklat", "Yuppy", "Beng Beng", "Glaze",
+      "Chocolate Bar", "White Chocolate Bar", "Strawberry", "Milo Cube"
     ];
 
     const varianGlazeBrownies = [
@@ -1570,8 +1576,7 @@
     ];
 
     const toppingPaidBrownies = [
-      "Chocolate Bar", "White Chocolate Bar", "Strawberry",
-      "Milo Cube", "Nutella", "Lotus Biscoff"
+      "Nutella", "Lotus Biscoff"
     ];
 
     const rasaGlazeDonat = [
@@ -1620,7 +1625,6 @@
       logoEl.src = logoFallbackBase64;
     };
 
-    /* Konversi otomatis link berbagi Google Drive menjadi gambar langsung */
     function normalisasiUrlGambar(url) {
       if (!url) return "IMG-20261213-WA0009.jpg";
       const bersih = url.trim();
@@ -1635,7 +1639,6 @@
       return bersih;
     }
 
-    /* Parser CSV standar RFC-4180 (mendukung koma, titik koma, tab & tanda kutip) */
     function parseCsv(teks) {
       const barisPertama = teks.split(/\r?\n/)[0] || "";
       const jmlKoma = barisPertama.split(",").length;
