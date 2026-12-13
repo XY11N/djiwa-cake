@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D'Jiwa Cake & Cookies — Katalog & Pemesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f8f4ee;
+      --bg-card: #fffdf9;
+      --bg-warm: #efe8de;
+      --ink-primary: #241712;
+      --ink-secondary: #68554c;
+      --accent-cocoa: #7c3f23;
+      --accent-hover: #5e2d17;
+      --border-hairline: #dfd6ca;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(36, 23, 18, 0.045) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding-bottom: 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Masthead / Header */
+    .masthead {
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 36px 20px 30px;
+      text-align: center;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--bg-paper) 100%);
+    }
+
+    .brand-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: #fff;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .masthead-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--accent-cocoa);
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .masthead p {
+      max-width: 560px;
+      margin: 0 auto 18px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .btn-link-editorial {
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid var(--ink-primary);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding-bottom: 2px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-link-editorial:hover {
+      color: var(--accent-cocoa);
+      border-color: var(--accent-cocoa);
+    }
+
+    /* Catatan Dapur (Ketentuan H-1) */
+    .kitchen-notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 26px auto 0;
+      max-width: 820px;
+      text-align: left;
+    }
+
+    .note-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-cocoa);
+      padding: 13px 16px;
+    }
+
+    .note-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+    }
+
+    .note-item span {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: block;
+    }
+
+    /* Navigasi Kategori Editorial */
+    .category-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 18px 12px 0;
+      margin-bottom: 34px;
+    }
+
+    .cat-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 4px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .cat-tab.active {
+      color: var(--ink-primary);
+      font-weight: 700;
+      border-bottom-color: var(--ink-primary);
+    }
+
+    /* Grid Katalog Produk (Tata Letak Majalah Asimetris: Foto Kiri, Teks Serif Kanan) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 44% 56%;
+      align-items: stretch;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: #bfa998;
+      box-shadow: 0 12px 28px rgba(36, 23, 18, 0.08);
+    }
+
+    .menu-card.is-habis {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .menu-card.is-habis:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      background: var(--bg-warm);
+      overflow: hidden;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .menu-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .menu-card.is-habis .card-media img {
+      filter: grayscale(65%);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+
+    .menu-card.is-habis .card-tag {
+      background: #991b1b;
+      border-color: #991b1b;
+      color: #fffdf9;
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent-cocoa);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      gap: 8px;
+    }
+
+    .card-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .btn-order {
+      background: var(--ink-primary);
+      color: #fffdf9;
+      border: 1px solid var(--ink-primary);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .menu-card:hover .btn-order {
+      background: var(--accent-cocoa);
+      border-color: var(--accent-cocoa);
+    }
+
+    .menu-card.is-habis .btn-order {
+      background: #9ca3af;
+      border-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 560px) {
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-card {
+        grid-template-columns: 42% 58%;
+      }
+      .card-media {
+        min-height: 185px;
+      }
+      .card-body {
+        padding: 14px;
+      }
+      .card-title {
+        font-size: 19px;
+      }
+      .card-price {
+        font-size: 18px;
+      }
+    }
+
+    /* Info Pembayaran Interaktif & Footer */
+    .info-section {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      padding: 28px 20px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .info-section h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .info-section .pay-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .public-pay-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .public-pay-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .public-pay-btn:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .public-pay-btn.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #fffdf9;
+    }
+
+    .public-pay-box {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .rek-number {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--accent-cocoa);
+      margin: 4px 0 2px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
+    .footer a {
+      color: var(--ink-primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 520px;
+      background: var(--ink-primary);
+      color: #fffdf9;
+      padding: 14px 20px;
+      border: 1px solid #3c2820;
+      box-shadow: 0 12px 30px rgba(36, 23, 18, 0.28);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 90;
+    }
+
+    .cart-bar.active {
+      display: flex;
+    }
+
+    .cart-bar strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .cart-bar span {
+      font-size: 12px;
+      color: #dfd6ca;
+    }
+
+    .cart-bar .cta-btn {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Modal Dialogs */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 23, 18, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(36, 23, 18, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      background: none;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--ink-primary);
+      background: var(--ink-primary);
+      color: #fffdf9;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .hint-box {
+      background: var(--bg-paper);
+      border-left: 3px solid var(--accent-cocoa);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-cocoa);
+      margin: 16px 0 8px;
+    }
+
+    .varian-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .varian-btn {
+      padding: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .varian-btn strong {
+      display: block;
+      color: var(--accent-cocoa);
+      margin-top: 2px;
+    }
+
+    .varian-btn.active {
+      border-color: var(--ink-primary);
+      background: #efe6da;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #fffdf9;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+    }
+
+    /* Pricelist Table & Posters */
+    .pl-group {
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .pl-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .pl-group h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      color: var(--accent-cocoa);
+      margin-bottom: 6px;
+    }
+
+    .pl-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+
+    .poster-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .poster-gallery img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border-hairline);
+      display: block;
+    }
+
+    /* Checkout */
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+    }
+
+    .cart-item-row small {
+      display: block;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .btn-hapus {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .pay-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pay-option {
+      padding: 10px 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .pay-option.active {
+      border-color: var(--ink-primary);
+      background: var(--ink-primary);
+      color: #fffdf9;
+    }
+
+    .pay-detail-box {
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .qris-preview {
+      width: 165px;
+      height: 165px;
+      margin: 8px auto;
+      display: block;
+      border: 1px solid var(--border-hairline);
+      background: #fff;
+      padding: 6px;
+      object-fit: contain;
+    }
+
+    .btn-copy {
+      margin-top: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--ink-primary);
+      background: #fffdf9;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: var(--ink-primary);
+      color: #fffdf9;
+    }
+
+    .total-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--ink-primary);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      background: var(--ink-primary);
+      color: #fffdf9;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-cocoa);
+    }
+
+    .btn-submit.wa {
+      background: #1f5c3a;
+    }
+
+    .btn-submit.wa:hover {
+      background: #17462c;
+    }
+
+    /* Custom Cursor Blob (Desktop Only) */
+    .cursor-blob {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-blob {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(124, 63, 35, 0.22);
+        border: 1px solid rgba(124, 63, 35, 0.45);
+        pointer-events: none;
+        z-index: 9999;
+        will-change: transform;
+        transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+      }
+
+      .cursor-blob.hovering {
+        width: 44px;
+        height: 44px;
+        background: rgba(124, 63, 35, 0.14);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="brand-logo">
+      <img id="logo-toko-img" src="IMG-20261213-WA0037.jpg" alt="D'Jiwa Cake & Cookies" />
+    </div>
+    <div class="masthead-sub">D'Jiwa Cake & Cookies • Mojokerto</div>
+    <h1>Katalog Fudgy Brownies & Donat Kentang</h1>
+    <p>Dipanggang dan dibuat berdasarkan pesanan dari dapur kami di Singopadu, Canggu, Jetis. Boleh mix varian serta request hias atau tulisan.</p>
+    <div class="masthead-actions">
+      <button type="button" class="btn-link-editorial" onclick="bukaModalPricelist()">Buka Daftar Harga Lengkap (Pricelist)</button>
+    </div>
+
+    <div class="kitchen-notes">
+      <div class="note-item">
+        <strong>Fudgy Brownies — Order Min. H-1</strong>
+        <span>Made by order agar tekstur fudgy dan shiny crust tetap segar saat diterima.</span>
+      </div>
+      <div class="note-item">
+        <strong>Donat Kentang — Lebih Aman Keep H-1</strong>
+        <span>Produksi harian terbatas dan rawan kehabisan. Disarankan keep H-1 agar kebagian varian favorit.</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="category-nav" id="filter-tabs">
+      <button type="button" class="cat-tab active" id="tab-semua" onclick="filterMenu('semua', this)">Semua Menu (24)</button>
+      <button type="button" class="cat-tab" onclick="filterMenu('brownies-box', this)">Brownies Box</button>
+      <button type="button" class="cat-tab" onclick="filterMenu('fudgy-mini', this)">Fudgy Mini</button>
+      <button type="button" class="cat-tab" onclick="filterMenu('custom-cake', this)">Custom Ucapan</button>
+      <button type="button" class="cat-tab" onclick="filterMenu('donat-manis', this)">Donat Manis & Custard</button>
+      <button type="button" class="cat-tab" onclick="filterMenu('donat-abon', this)">Donat Abon Mayo</button>
+    </nav>
+
+    <section class="catalog-grid" id="catalog"></section>
+
+    <!-- Metode Pembayaran Interaktif -->
+    <section class="info-section">
+      <h3>Metode Pembayaran</h3>
+      <p class="pay-sub">Ketuk salah satu metode di bawah untuk melihat nomor rekening atau tujuan transfer</p>
+      <div class="public-pay-tabs" id="public-pay-tabs"></div>
+      <div class="public-pay-box" id="public-pay-box"></div>
+    </section>
+
+    <footer class="footer" id="footer-info"></footer>
+  </main>
+
+  <!-- Floating Bar Keranjang -->
+  <div class="cart-bar" id="cart-bar" onclick="bukaModalCheckout()">
+    <div>
+      <strong id="cart-count-text">0 Item di Keranjang</strong>
+      <span id="cart-total-text">Total: Rp 0</span>
+    </div>
+    <div class="cta-btn">Lanjut Pemesanan &rarr;</div>
+  </div>
+
+  <!-- MODAL 1: DETAIL PRODUK & TOPPING -->
+  <div class="modal-overlay" id="modal-produk">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-produk-title">Detail Pesanan</h3>
+        <button class="btn-close" onclick="tutupModal('modal-produk')">&times;</button>
+      </div>
+
+      <div class="qty-row">
+        <div>
+          <strong id="modal-produk-harga" style="font-size: 16px;">Rp 0</strong>
+          <div style="font-size: 12px; color: var(--ink-secondary);" id="modal-varian-label">Harga satuan</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="ubahQty(-1)">-</button>
+          <strong id="modal-qty" style="font-size: 15px;">1</strong>
+          <button class="qty-btn" onclick="ubahQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="hint-box" id="modal-hint" style="display: none;"></div>
+
+      <div id="area-varian-ukuran" style="display: none;">
+        <div class="section-label">Pilih Ukuran / Paket Isi</div>
+        <div class="varian-grid" id="modal-varian-list"></div>
+      </div>
+
+      <div class="form-group" id="box-ucapan" style="display: none;">
+        <label>Tulisan Ucapan di Kue / Alas *</label>
+        <input type="text" id="input-ucapan" class="form-input" placeholder="Contoh: Happy Engagement Fajar & Bella" />
+      </div>
+
+      <div id="area-topping-brownies" style="display: none;">
+        <div class="section-label">Topping Brownies Free</div>
+        <div class="chip-wrap" id="modal-topping-free"></div>
+
+        <div class="section-label">Varian Glaze (Free)</div>
+        <div class="chip-wrap" id="modal-glaze-list"></div>
+
+        <div class="section-label">Topping Tambahan (+Rp 3.000/item)</div>
+        <div class="chip-wrap" id="modal-topping-paid"></div>
+      </div>
+
+      <div id="area-topping-donat" style="display: none;">
+        <div class="section-label">Pilih Rasa Glaze Donat (Bebas 1 rasa/donat)</div>
+        <div class="chip-wrap" id="modal-donat-glaze"></div>
+
+        <div class="section-label">Pilih Topping Donat (Bebas 1/donat kecuali DCC & Crunchy, ekstra +Rp 500)</div>
+        <div class="chip-wrap" id="modal-donat-topping"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Catatan / Request Mix Rasa (Opsional)</label>
+        <input type="text" id="input-catatan" class="form-input" placeholder="Tulis permintaan khusus jika ada..." />
+      </div>
+
+      <button class="btn-submit" onclick="tambahKeKeranjang()">Tambahkan ke Keranjang</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRICELIST RESMI -->
+  <div class="modal-overlay" id="modal-pricelist">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Daftar Harga Resmi D'Jiwa</h3>
+        <button class="btn-close" onclick="tutupModal('modal-pricelist')">&times;</button>
+      </div>
+
+      <div class="hint-box">
+        <strong>Ketentuan Pemesanan:</strong><br>
+        • Fudgy Brownies: Order Min. H-1<br>
+        • Donat Kentang: Lebih aman Keep H-1 (rawan kehabisan)
+      </div>
+
+      <div class="pl-group">
+        <h4>Fudgy Brownies — Original (No-Topping)</h4>
+        <div class="pl-row"><span>Ukuran 10x10</span><strong>Rp 22.000</strong></div>
+        <div class="pl-row"><span>Ukuran 20x10</span><strong>Rp 40.000</strong></div>
+        <div class="pl-row"><span>Ukuran 20x20</span><strong>Rp 80.000</strong></div>
+      </div>
+
+      <div class="pl-group">
+        <h4>Fudgy Brownies — Topping (Mix 6 Varian)</h4>
+        <div class="pl-row"><span>Ukuran 10x10</span><strong>Rp 25.000</strong></div>
+        <div class="pl-row"><span>Ukuran 20x10</span><strong>Rp 45.000</strong></div>
+        <div class="pl-row"><span>Ukuran 20x20</span><strong>Rp 85.000</strong></div>
+        <div class="pl-row"><span>Fudgy Mini S (7x3x2 cm • 1 Topping)</span><strong>Rp 5.000</strong></div>
+        <div class="pl-row"><span>Fudgy Mini L (14x5x3 cm • Mix 3 Topping)</span><strong>Rp 12.000</strong></div>
+      </div>
+
+      <div class="pl-group">
+        <h4>Fudgy Brownies Request (Custom Ucapan / Ring)</h4>
+        <div class="pl-row"><span>Box 10x10 (Start)</span><strong>Rp 30.000</strong></div>
+        <div class="pl-row"><span>Box 20x10 (Start)</span><strong>Rp 50.000</strong></div>
+        <div class="pl-row"><span>Box 20x20 (Start)</span><strong>Rp 95.000</strong></div>
+        <div class="pl-row"><span>Brownies Ring D 12 (Start)</span><strong>Rp 35.000</strong></div>
+        <div class="pl-row"><span>Brownies Ring D 22 (Start)</span><strong>Rp 95.000</strong></div>
+      </div>
+
+      <div class="pl-group">
+        <h4>D'Jiwa Donut — Medium Favorite (Glaze & Topping)</h4>
+        <div class="pl-row"><span>1 Pcs</span><strong>Rp 4.500</strong></div>
+        <div class="pl-row"><span>3 Pcs</span><strong>Rp 13.000</strong></div>
+        <div class="pl-row"><span>4 Pcs</span><strong>Rp 17.500</strong></div>
+        <div class="pl-row"><span>6 Pcs</span><strong>Rp 25.000</strong></div>
+        <div class="pl-row"><span>9 Pcs</span><strong>Rp 39.000</strong></div>
+        <div class="pl-row"><span>12 Pcs (Lusinan)</span><strong>Rp 50.000</strong></div>
+      </div>
+
+      <div class="pl-group">
+        <h4>D'Jiwa Donut — Medium Fav-Abon & Fav-Custard</h4>
+        <div class="pl-row"><span>1 Pcs</span><strong>Rp 6.000</strong></div>
+        <div class="pl-row"><span>3 Pcs</span><strong>Rp 18.000</strong></div>
+        <div class="pl-row"><span>4 Pcs (Abon Mayo)</span><strong>Rp 24.000</strong></div>
+        <div class="pl-row"><span>6 Pcs</span><strong>Rp 35.000</strong></div>
+        <div class="pl-row"><span>9 Pcs</span><strong>Rp 62.000</strong></div>
+        <div class="pl-row"><span>12 Pcs (Lusinan)</span><strong>Rp 70.000</strong></div>
+      </div>
+
+      <div class="poster-gallery">
+        <img src="IMG-20261213-WA0009.jpg" alt="Poster Pricelist Fudgy Brownies" onerror="this.style.display='none'" />
+        <img src="IMG-20261213-WA0006.jpg" alt="Poster Pricelist D'Jiwa Donut" onerror="this.style.display='none'" />
+        <img src="IMG-20261213-WA0008.jpg" alt="Poster Rasa Glaze dan Topping Donat" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CHECKOUT & PEMBAYARAN -->
+  <div class="modal-overlay" id="modal-checkout">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ringkasan Pesanan</h3>
+        <button class="btn-close" onclick="tutupModal('modal-checkout')">&times;</button>
+      </div>
+
+      <div class="hint-box">
+        Fudgy Brownies order min. H-1, dan Donat Kentang lebih aman keep H-1 (rawan kehabisan).
+      </div>
+
+      <div id="cart-items-container"></div>
+
+      <div class="form-group">
+        <label>Nama Pemesan *</label>
+        <input type="text" id="input-nama" class="form-input" placeholder="Tulis nama Anda" />
+      </div>
+
+      <div class="form-group">
+        <label>Tanggal Ambil / Kirim *</label>
+        <input type="date" id="input-tanggal" class="form-input" />
+      </div>
+
+      <div class="form-group">
+        <label>Pengambilan / Pengiriman</label>
+        <select id="input-pengiriman" class="form-select" onchange="toggleAlamat()">
+          <option value="Ambil Sendiri (Singopadu, Canggu, Jetis, Mojokerto)">Ambil Sendiri di Rumah Produksi (Singopadu, Canggu)</option>
+          <option value="Kirim / Delivery">Kirim ke Alamat (Ongkir menyesuaikan jarak)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="group-alamat" style="display: none;">
+        <label>Alamat Lengkap Pengiriman</label>
+        <input type="text" id="input-alamat" class="form-input" placeholder="Nama jalan, desa/kelurahan, patokan..." />
+      </div>
+
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <div class="pay-options" id="pay-options"></div>
+        <div class="pay-detail-box" id="pay-detail-box"></div>
+      </div>
+
+      <div class="total-summary">
+        <span>Total Pembayaran</span>
+        <span id="checkout-grand-total">Rp 0</span>
+      </div>
+
+      <button class="btn-submit wa" onclick="kirimPesananWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="cursor-blob" id="cursor-blob"></div>
+
+  <script>
+    const configToko = {
+      namaToko: "D'Jiwa Cake & Cookies",
+      instagram: "@djiwa.cake_",
+      whatsappNomor: "6288991173061",
+      whatsappTampil: "088991173061",
+      alamat: "Singopadu, Canggu, Jetis, Mojokerto",
+      hargaToppingBrowniesPaid: 3000,
+      googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxubVvbWhcFRrn8pc_YY-ehcBDn4E1BxdQDITfSdE4WkFMNesAt2AnZyYMyXGDg1F0gYXOmfNHdk6E/pub?gid=0&single=true&output=csv"
+    };
+
+    const metodePembayaran = [
+      {
+        id: "bca",
+        label: "BCA",
+        judul: "Transfer Bank BCA",
+        deskripsi: "<span class='rek-number'>0500741571</span><br>a.n. <strong>Riky Fernanda</strong>",
+        nomorSalin: "0500741571"
+      },
+      {
+        id: "seabank",
+        label: "SeaBank",
+        judul: "Transfer SeaBank",
+        deskripsi: "<span class='rek-number'>901568092573</span><br>a.n. <strong>Dinda Pramudita Jiwandono</strong>",
+        nomorSalin: "901568092573"
+      },
+      {
+        id: "dana",
+        label: "DANA",
+        judul: "Transfer DANA",
+        deskripsi: "<span class='rek-number'>082334399886</span><br>a.n. <strong>Dinda Pramudita Jiwandono</strong>",
+        nomorSalin: "082334399886"
+      },
+      {
+        id: "shopeepay",
+        label: "ShopeePay",
+        judul: "Transfer ShopeePay",
+        deskripsi: "<span class='rek-number'>082334399886</span><br>a.n. <strong>Dinda Pramudita Jiwandono</strong>",
+        nomorSalin: "082334399886"
+      },
+      {
+        id: "qris",
+        label: "QRIS",
+        judul: "Scan QRIS D'Jiwa Cake & Cookies",
+        deskripsi: "Mendukung GoPay, DANA, OVO, ShopeePay, dan semua M-Banking.",
+        gambarQris: "qris.jpg",
+        nomorSalin: ""
+      },
+      {
+        id: "cod",
+        label: "Tunai / COD",
+        judul: "Bayar Tunai saat Diambil / COD",
+        deskripsi: "Pembayaran tunai saat pesanan diambil di Singopadu, Canggu, Jetis atau saat kurir tiba.",
+        nomorSalin: ""
+      }
+    ];
+
+    const paketBrowniesTopping = [
+      { nama: "Ukuran 10x10", harga: 25000 },
+      { nama: "Ukuran 20x10", harga: 45000 },
+      { nama: "Ukuran 20x20", harga: 85000 },
+      { nama: "Original 10x10 (No-Topping)", harga: 22000 },
+      { nama: "Original 20x10 (No-Topping)", harga: 40000 },
+      { nama: "Original 20x20 (No-Topping)", harga: 80000 }
+    ];
+
+    const paketBrowniesCustom = [
+      { nama: "Custom 10x10", harga: 30000 },
+      { nama: "Custom 20x10", harga: 50000 },
+      { nama: "Custom 20x20", harga: 95000 },
+      { nama: "Brownies Ring D 12", harga: 35000 },
+      { nama: "Brownies Ring D 22", harga: 95000 }
+    ];
+
+    const paketDonatFavorite = [
+      { nama: "Isi 3 Pcs", harga: 13000 },
+      { nama: "Isi 4 Pcs", harga: 17500 },
+      { nama: "Isi 6 Pcs", harga: 25000 },
+      { nama: "Isi 9 Pcs", harga: 39000 },
+      { nama: "Isi 12 Pcs (Lusinan)", harga: 50000 },
+      { nama: "Satuan (1 Pcs)", harga: 4500 }
+    ];
+
+    const paketDonatCustard = [
+      { nama: "Isi 3 Pcs", harga: 18000 },
+      { nama: "Isi 6 Pcs", harga: 35000 },
+      { nama: "Isi 9 Pcs", harga: 62000 },
+      { nama: "Isi 12 Pcs (Lusinan)", harga: 70000 },
+      { nama: "Satuan (1 Pcs)", harga: 6000 }
+    ];
+
+    const paketDonatAbon = [
+      { nama: "Isi 3 Pcs", harga: 18000 },
+      { nama: "Isi 4 Pcs", harga: 24000 },
+      { nama: "Isi 6 Pcs", harga: 35000 },
+      { nama: "Isi 9 Pcs", harga: 62000 },
+      { nama: "Isi 12 Pcs (Lusinan)", harga: 70000 },
+      { nama: "Satuan (1 Pcs)", harga: 6000 }
+    ];
+
+    const petaPaketVarian = {
+      brownies: paketBrowniesTopping,
+      custom: paketBrowniesCustom,
+      donat: paketDonatFavorite,
+      custard: paketDonatCustard,
+      abon: paketDonatAbon
+    };
+
+    const daftarProdukDefault = [
+      {
+        id: "p1",
+        kicker: "Fudgy Brownies",
+        grup: "brownies-box",
+        tipeModal: "brownies",
+        badgeInfo: "Order Min. H-1",
+        varianList: paketBrowniesTopping,
+        varianDefault: 0,
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Ukuran 10x10 (isi 9 potong), tersedia juga 20x10 & 20x20.",
+        nama: "Brownies Full Almond",
+        deskripsi: "Ukuran 10x10 (isi 9 potong) dengan taburan irisan kacang almond panggang.",
+        harga: 25000,
+        gambar: "IMG-20261213-WA0009.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p2",
+        kicker: "Fudgy Brownies",
+        grup: "brownies-box",
+        tipeModal: "brownies",
+        badgeInfo: "Order Min. H-1",
+        varianList: paketBrowniesTopping,
+        varianDefault: 1,
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Ukuran 20x10 (isi 10 sekat), bebas pilih mix 6 topping.",
+        nama: "Brownies Sekat Mix 6 Varian",
+        deskripsi: "Ukuran 20x10 (isi 10 sekat) dengan kombinasi Oreo, keju, almond, dan choco glaze.",
+        harga: 45000,
+        gambar: "IMG-20261213-WA0009.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p3",
+        kicker: "Fudgy Brownies",
+        grup: "brownies-box",
+        tipeModal: "brownies",
+        badgeInfo: "Order Min. H-1",
+        varianList: paketBrowniesTopping,
+        varianDefault: 0,
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Kombinasi keju parut & almond slice.",
+        nama: "Brownies Keju Almond",
+        deskripsi: "Perpaduan gurih keju parut dan renyahnya almond slice. Tersedia ukuran 10x10 hingga 20x20.",
+        harga: 25000,
+        gambar: "IMG-20261213-WA0009.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p4",
+        kicker: "Fudgy Mini",
+        grup: "fudgy-mini",
+        tipeModal: "brownies",
+        badgeInfo: "Order Min. H-1",
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Ukuran 7x3x2 cm, bebas pilih 1 varian topping gratis.",
+        nama: "Fudgy Mini S (7x3x2 cm)",
+        deskripsi: "Ukuran personal dengan 1 pilihan topping. Cocok untuk camilan atau isian snack box.",
+        harga: 5000,
+        gambar: "IMG-20261213-WA0007.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p5",
+        kicker: "Fudgy Mini",
+        grup: "fudgy-mini",
+        tipeModal: "brownies",
+        badgeInfo: "Order Min. H-1",
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Ukuran 14x5x3 cm, bebas pilih mix 3 varian topping gratis.",
+        nama: "Fudgy Mini L (14x5x3 cm)",
+        deskripsi: "Ukuran lebih panjang dengan mix 3 topping (keju parut, almond, chocochips, Oreo).",
+        harga: 12000,
+        gambar: "IMG-20261213-WA0013.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p6",
+        kicker: "Custom Cake",
+        grup: "custom-cake",
+        tipeModal: "brownies-custom",
+        badgeInfo: "Order Min. H-1",
+        varianList: paketBrowniesCustom,
+        varianDefault: 2,
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Tulis ucapan Engagement / Anniversary / Nama pasangan di bawah.",
+        nama: "Brownies Custom Engagement",
+        deskripsi: "Ukuran 20x20 dengan tulisan cokelat putih, Oreo, choco bar, dan taburan kacang.",
+        harga: 95000,
+        gambar: "IMG-20261213-WA0034.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p7",
+        kicker: "Custom Cake",
+        grup: "custom-cake",
+        tipeModal: "brownies-custom",
+        badgeInfo: "Order Min. H-1",
+        varianList: paketBrowniesCustom,
+        varianDefault: 2,
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Tulis ucapan ulang tahun di kolom bawah.",
+        nama: "Brownies Custom Birthday",
+        deskripsi: "Brownies potong sekat dengan huruf cokelat putih, choco bar, keju, dan almond.",
+        harga: 95000,
+        gambar: "IMG-20261213-WA0020.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p8",
+        kicker: "Custom Cake",
+        grup: "custom-cake",
+        tipeModal: "brownies-custom",
+        badgeInfo: "Order Min. H-1",
+        petunjuk: "Fudgy Brownies Order Min. H-1 • Brownies susun bertingkat dengan topper Happy Birthday & stroberi.",
+        nama: "Brownies Tower Birthday",
+        deskripsi: "Potongan fudgy brownies disusun bertingkat dengan hiasan stroberi segar dan tulisan nama di alas.",
+        harga: 85000,
+        gambar: "IMG-20261213-WA0021.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p9",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 4,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box besar isi 12 donat aneka rasa.",
+        nama: "Donat Box Lusinan (Isi 12)",
+        deskripsi: "Box besar isi 12 donat kentang lembut mix rasa glaze, keju, almond, hingga custard buah.",
+        harga: 50000,
+        gambar: "IMG-20261213-WA0017.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p10",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 1,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box isi 4 pcs varian favorit.",
+        nama: "Donat Mix Premium (Isi 4)",
+        deskripsi: "Box isi 4 pcs: Mangga Custard, Strawberry Custard, Choco Bar, dan Tiramisu Drizzle.",
+        harga: 17500,
+        gambar: "IMG-20261213-WA0019.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p11",
+        kicker: "Fav-Custard",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatCustard,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Vla whipkrim lembut dengan irisan stroberi.",
+        nama: "Donat Custard Strawberry (Isi 3)",
+        deskripsi: "Donat tabur susu bubuk gula halus dengan vla whipkrim dan potongan stroberi segar.",
+        harga: 18000,
+        gambar: "IMG-20261213-WA0012.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p12",
+        kicker: "Fav-Custard",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatCustard,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Vla whipkrim lembut dengan potongan mangga.",
+        nama: "Donat Custard Mangga (Isi 3)",
+        deskripsi: "Donat tabur susu bubuk gula halus dengan vla lembut dan potongan buah mangga manis.",
+        harga: 18000,
+        gambar: "IMG-20261213-WA0016.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p13",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs mix rasa.",
+        nama: "Donat Mix 3 Rasa (Isi 3)",
+        deskripsi: "Isi 3 pcs: Mangga Custard, Tiramisu Choco Drizzle, dan Greentea Almond.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0023.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p14",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs.",
+        nama: "Donat Glaze Oreo & Keju (Isi 3)",
+        deskripsi: "Isi 3 pcs: Choco Crunchy, White Glaze Oreo Biskuit, dan Strawberry Keju Parut.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0024.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p15",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs.",
+        nama: "Donat Strawberry & Glaze (Isi 3)",
+        deskripsi: "Isi 3 pcs: 2 Strawberry Custard dan 1 Glaze Karamel Sprinkle.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0018.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p16",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs.",
+        nama: "Donat Strawberry & Oreo Crumbs (Isi 3)",
+        deskripsi: "Isi 3 pcs: 2 Custard Stroberi Segar dan 1 White Glaze Oreo Crumbs.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0030.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p17",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs klasik.",
+        nama: "Donat Susu Bubuk & Sprinkle (Isi 3)",
+        deskripsi: "Isi 3 pcs: 2 Donat Susu Bubuk Gula Halus dan 1 Donat DCC Cokelat Sprinkle.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0029.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p24",
+        kicker: "D'Jiwa Donut",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatFavorite,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 3 pcs Full Choco Glaze.",
+        nama: "Donat Choco Glaze Matcha, Oreo & Strawberry (Isi 3)",
+        deskripsi: "Isi 3 pcs balutan cokelat lumer dengan topping Matcha Crumbs, Oreo, dan potongan Stroberi.",
+        harga: 13000,
+        gambar: "IMG-20261213-WA0031.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p18",
+        kicker: "Paket Duo",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 2 pcs.",
+        nama: "Donat Duo Strawberry & Taro (Isi 2)",
+        deskripsi: "Isi 2 pcs: Donat Strawberry Custard dan Glaze Taro tabur almond.",
+        harga: 10000,
+        gambar: "IMG-20261213-WA0011.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p19",
+        kicker: "Paket Duo",
+        grup: "donat-manis",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Paket isi 2 pcs.",
+        nama: "Donat Duo Red Velvet & Tiramisu (Isi 2)",
+        deskripsi: "Isi 2 pcs: White Glaze Red Velvet Crumbs dan Glaze Tiramisu Stroberi.",
+        harga: 10000,
+        gambar: "IMG-20261213-WA0010.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p20",
+        kicker: "Fav-Abon & Manis",
+        grup: "donat-abon",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatAbon,
+        varianDefault: 2,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box mix 3 Abon Mayo & 3 Coklat Crunchy.",
+        nama: "Donat Mix Abon & Choco Crunchy (Isi 6)",
+        deskripsi: "Isi 6 pcs: kombinasi 3 Donat Abon Mayo gurih dan 3 Donat Cokelat Crunchy.",
+        harga: 35000,
+        gambar: "IMG-20261213-WA0032.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p21",
+        kicker: "Fav-Abon",
+        grup: "donat-abon",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatAbon,
+        varianDefault: 2,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box kraft mika isi 6 pcs.",
+        nama: "Donat Abon Mayo Box Mika (Isi 6)",
+        deskripsi: "Isi 6 pcs: donat kentang lembut dengan saus mayones dan taburan abon melimpah.",
+        harga: 35000,
+        gambar: "IMG-20261213-WA0035.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p22",
+        kicker: "Fav-Abon",
+        grup: "donat-abon",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatAbon,
+        varianDefault: 1,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Tersedia pilihan isi 3, 4, 6, 9, atau 12 pcs.",
+        nama: "Donat Abon Mayo (Isi 4)",
+        deskripsi: "Isi 4 pcs: cita rasa gurih manis pedas dari krim mayones dan abon penuh.",
+        harga: 24000,
+        gambar: "IMG-20261213-WA0033.jpg",
+        status: "aktif"
+      },
+      {
+        id: "p23",
+        kicker: "Fav-Abon",
+        grup: "donat-abon",
+        tipeModal: "donat",
+        badgeInfo: "Keep H-1",
+        varianList: paketDonatAbon,
+        varianDefault: 0,
+        petunjuk: "Donat Kentang lebih aman Keep H-1 (rawan kehabisan) • Box panjang isi 3 pcs.",
+        nama: "Donat Abon Mayo (Isi 3)",
+        deskripsi: "Isi 3 pcs: donat kentang empuk dengan saus mayones dan taburan abon.",
+        harga: 18000,
+        gambar: "IMG-20261213-WA0027.jpg",
+        status: "aktif"
+      }
+    ];
+
+    let daftarProduk = [...daftarProdukDefault];
+
+    const toppingFreeBrownies = [
+      "Keju Parut", "Keju Slice", "Mesies Coklat", "Chococips",
+      "Almond", "Redvelvet Crumbs", "Kacang", "Oreo Crumbs",
+      "Choco Filling", "Oreo", "Biskuit Bola Coklat",
+      "Sari Gandum Coklat", "Yuppy", "Beng Beng", "Glaze"
+    ];
+
+    const varianGlazeBrownies = [
+      "Glaze Coklat", "Glaze Strawberry", "Glaze Greentea", "Glaze Keju",
+      "Glaze Cappucino", "Glaze Tiramissu", "Glaze Taro", "Glaze Milk"
+    ];
+
+    const toppingPaidBrownies = [
+      "Chocolate Bar", "White Chocolate Bar", "Strawberry",
+      "Milo Cube", "Nutella", "Lotus Biscoff"
+    ];
+
+    const rasaGlazeDonat = [
+      "DCC Cokelat", "Cokelat Crunchy", "Cokelat", "Strawberry",
+      "Greentea", "Taro", "Vanila", "Cappucino", "Tiramisu", "Banana"
+    ];
+
+    const toppingDonat = [
+      "Sprinkle", "Choco / Milk Ball", "Gula Halus",
+      "Susu Bubuk Vanilla", "Susu Bubuk Cokelat",
+      "Redvelvet Crumbs", "Matcha Crumbs", "Oreo Crumbs",
+      "Oreo", "Keju Parut", "Kacang", "Strawberry",
+      "Chocolate / White Bar", "Mesies Cokelat", "Mesies Strawberry",
+      "Lotus Biscoff", "Almond", "Beng-Beng", "Chococips"
+    ];
+
+    let keranjang = [];
+    let produkAktif = null;
+    let hargaSatuanAktif = 0;
+    let namaVarianAktif = "";
+    let qtyAktif = 1;
+    let pilihanFree = new Set();
+    let pilihanPaid = new Set();
+    let pilihanGlazeDonat = new Set();
+    let pilihanToppingDonat = new Set();
+    let metodeBayarAktif = metodePembayaran[0].id;
+    let kategoriAktif = "semua";
+
+    const formatRupiah = (angka) => "Rp " + angka.toLocaleString("id-ID");
+
+    const logoFallbackBase64 = "data:image/svg+xml;base64," + btoa(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#fffdf9"/><circle cx="60" cy="60" r="54" fill="none" stroke="#7c3f23" stroke-width="2"/><text x="60" y="58" fill="#241712" font-size="20" font-family="Georgia, serif" font-weight="bold" text-anchor="middle">D'Jiwa</text><text x="60" y="75" fill="#7c3f23" font-size="9" font-family="sans-serif" letter-spacing="1.5" text-anchor="middle">CAKE</text></svg>`
+    );
+
+    const productFallbackBase64 = "data:image/svg+xml;base64," + btoa(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#efe8de"/><rect x="20" y="20" width="160" height="160" fill="none" stroke="#cbbba9" stroke-width="1.5"/><text x="100" y="96" fill="#241712" font-size="14" font-family="Georgia, serif" font-weight="bold" text-anchor="middle">D'Jiwa Cake</text><text x="100" y="114" fill="#68554c" font-size="10" font-family="sans-serif" text-anchor="middle">Foto Produk</text></svg>`
+    );
+
+    const qrisFallbackBase64 = "data:image/svg+xml;base64," + btoa(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#ffffff"/><rect x="20" y="20" width="50" height="50" fill="none" stroke="#241712" stroke-width="7"/><rect x="34" y="34" width="22" height="22" fill="#241712"/><rect x="130" y="20" width="50" height="50" fill="none" stroke="#241712" stroke-width="7"/><rect x="144" y="34" width="22" height="22" fill="#241712"/><rect x="20" y="130" width="50" height="50" fill="none" stroke="#241712" stroke-width="7"/><rect x="34" y="144" width="22" height="22" fill="#241712"/><text x="100" y="105" fill="#241712" font-size="13" font-family="sans-serif" font-weight="bold" text-anchor="middle">QRIS TOKO</text><text x="100" y="121" fill="#68554c" font-size="10" font-family="sans-serif" text-anchor="middle">Unggah file qris.jpg</text></svg>`
+    );
+
+    const logoEl = document.getElementById("logo-toko-img");
+    logoEl.onerror = () => {
+      logoEl.onerror = null;
+      logoEl.src = logoFallbackBase64;
+    };
+
+    /* Konversi otomatis link berbagi Google Drive menjadi gambar langsung */
+    function normalisasiUrlGambar(url) {
+      if (!url) return "IMG-20261213-WA0009.jpg";
+      const bersih = url.trim();
+      const matchFile = bersih.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (matchFile && matchFile[1]) {
+        return `https://drive.google.com/thumbnail?id=${matchFile[1]}&sz=w800`;
+      }
+      const matchId = bersih.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+      if (matchId && matchId[1]) {
+        return `https://drive.google.com/thumbnail?id=${matchId[1]}&sz=w800`;
+      }
+      return bersih;
+    }
+
+    /* Parser CSV standar RFC-4180 (mendukung koma, titik koma, tab & tanda kutip) */
+    function parseCsv(teks) {
+      const barisPertama = teks.split(/\r?\n/)[0] || "";
+      const jmlKoma = barisPertama.split(",").length;
+      const jmlTitikKoma = barisPertama.split(";").length;
+      const jmlTab = barisPertama.split("\t").length;
+
+      let pemisah = ",";
+      if (jmlTab > jmlKoma && jmlTab > jmlTitikKoma) pemisah = "\t";
+      else if (jmlTitikKoma > jmlKoma) pemisah = ";";
+
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < teks.length; i++) {
+        const ch = teks[i];
+        const next = teks[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === pemisah && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell.trim());
+          if (row.some((c) => c !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some((c) => c !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function muatProdukDariGoogleSheet() {
+      const urlCsv = (configToko.googleSheetCsvUrl || "").trim();
+      if (!urlCsv) return;
+
+      try {
+        const sep = urlCsv.includes("?") ? "&" : "?";
+        const res = await fetch(`${urlCsv}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const teksCsv = await res.text();
+        const rows = parseCsv(teksCsv);
+        if (rows.length < 2) return;
+
+        const headers = rows[0].map((h) => h.toLowerCase().trim());
+        const idx = (namaKolom) => headers.indexOf(namaKolom);
+
+        const hasil = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const get = (kol) => {
+            const pos = idx(kol);
+            return pos >= 0 && r[pos] !== undefined ? r[pos].trim() : "";
+          };
+
+          const nama = get("nama");
+          if (!nama) continue;
+
+          const statusRaw = (get("status") || "aktif").toLowerCase();
+          if (statusRaw === "sembunyikan" || statusRaw === "nonaktif") continue;
+
+          const hargaAngka = parseInt(get("harga").replace(/[^0-9]/g, ""), 10) || 0;
+          const kunciPaket = (get("paket_varian") || "").toLowerCase();
+          const varianList = petaPaketVarian[kunciPaket] || null;
+          let varianDefault = 0;
+          if (varianList) {
+            const cocok = varianList.findIndex((v) => v.harga === hargaAngka);
+            if (cocok >= 0) varianDefault = cocok;
+          }
+
+          const grup = (get("kategori") || "donat-manis").toLowerCase();
+          const tipeModal = (get("tipe_topping") || (grup.startsWith("donat") ? "donat" : "brownies")).toLowerCase();
+
+          hasil.push({
+            id: get("id") || `gs-${i}`,
+            kicker: get("kicker") || "D'Jiwa Menu",
+            grup: grup,
+            tipeModal: tipeModal,
+            badgeInfo: statusRaw === "habis" ? "Habis" : (get("badge") || "Keep H-1"),
+            varianList: varianList,
+            varianDefault: varianDefault,
+            petunjuk: get("petunjuk") || "",
+            nama: nama,
+            deskripsi: get("deskripsi") || "",
+            harga: hargaAngka,
+            gambar: normalisasiUrlGambar(get("gambar")),
+            status: statusRaw
+          });
+        }
+
+        if (hasil.length > 0) {
+          daftarProduk = hasil;
+          const tabSemua = document.getElementById("tab-semua");
+          if (tabSemua) tabSemua.textContent = `Semua Menu (${daftarProduk.length})`;
+          renderKatalog();
+        }
+      } catch (err) {
+        console.warn("Gagal memuat Google Sheets, menggunakan katalog bawaan:", err);
+      }
+    }
+
+    function setDefaultTanggalBesok() {
+      const besok = new Date();
+      besok.setDate(besok.getDate() + 1);
+      const yyyy = besok.getFullYear();
+      const mm = String(besok.getMonth() + 1).padStart(2, "0");
+      const dd = String(besok.getDate()).padStart(2, "0");
+      const inputTgl = document.getElementById("input-tanggal");
+      if (inputTgl && !inputTgl.value) {
+        inputTgl.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function filterMenu(grup, btn) {
+      kategoriAktif = grup;
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderKatalog();
+    }
+
+    function renderKatalog() {
+      const catalogContainer = document.getElementById("catalog");
+      catalogContainer.innerHTML = "";
+
+      const listTampil = kategoriAktif === "semua"
+        ? daftarProduk
+        : daftarProduk.filter((p) => p.grup === kategoriAktif);
+
+      listTampil.forEach((item) => {
+        const isHabis = item.status === "habis";
+        const card = document.createElement("article");
+        card.className = "menu-card" + (isHabis ? " is-habis" : "");
+        card.innerHTML = `
+          <div class="card-media">
+            <span class="card-tag">${isHabis ? "Habis" : item.badgeInfo}</span>
+            <img src="${item.gambar}" alt="${item.nama}" />
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-kicker">${item.kicker}</div>
+              <h2 class="card-title">${item.nama}</h2>
+              <p class="card-desc">${item.deskripsi}</p>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">${formatRupiah(item.harga)}</span>
+              <button type="button" class="btn-order">${isHabis ? "Stok Habis" : "Pilih Varian"}</button>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = productFallbackBase64;
+        };
+
+        if (!isHabis) {
+          card.addEventListener("click", () => bukaModalProduk(item));
+        }
+        catalogContainer.appendChild(card);
+      });
+    }
+
+    function bukaModalProduk(produk) {
+      produkAktif = produk;
+      qtyAktif = 1;
+      pilihanFree.clear();
+      pilihanPaid.clear();
+      pilihanGlazeDonat.clear();
+      pilihanToppingDonat.clear();
+
+      document.getElementById("modal-produk-title").textContent = produk.nama;
+      document.getElementById("modal-qty").textContent = qtyAktif;
+      document.getElementById("input-ucapan").value = "";
+      document.getElementById("input-catatan").value = "";
+
+      const areaVarian = document.getElementById("area-varian-ukuran");
+      const varianListEl = document.getElementById("modal-varian-list");
+      varianListEl.innerHTML = "";
+
+      if (produk.varianList && produk.varianList.length > 0) {
+        areaVarian.style.display = "block";
+        const idxDefault = produk.varianDefault || 0;
+        hargaSatuanAktif = produk.varianList[idxDefault].harga;
+        namaVarianAktif = produk.varianList[idxDefault].nama;
+
+        produk.varianList.forEach((v, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "varian-btn" + (idx === idxDefault ? " active" : "");
+          btn.innerHTML = `${v.nama}<strong>${formatRupiah(v.harga)}</strong>`;
+          btn.onclick = () => {
+            document.querySelectorAll(".varian-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            hargaSatuanAktif = v.harga;
+            namaVarianAktif = v.nama;
+            document.getElementById("modal-produk-harga").textContent = formatRupiah(hargaSatuanAktif);
+            document.getElementById("modal-varian-label").textContent = namaVarianAktif;
+          };
+          varianListEl.appendChild(btn);
+        });
+      } else {
+        areaVarian.style.display = "none";
+        hargaSatuanAktif = produk.harga;
+        namaVarianAktif = "";
+      }
+
+      document.getElementById("modal-produk-harga").textContent = formatRupiah(hargaSatuanAktif);
+      document.getElementById("modal-varian-label").textContent = namaVarianAktif || "Harga satuan";
+
+      const hintBox = document.getElementById("modal-hint");
+      if (produk.petunjuk) {
+        hintBox.textContent = produk.petunjuk;
+        hintBox.style.display = "block";
+      } else {
+        hintBox.style.display = "none";
+      }
+
+      document.getElementById("box-ucapan").style.display =
+        produk.tipeModal === "brownies-custom" ? "block" : "none";
+
+      const areaBrownies = document.getElementById("area-topping-brownies");
+      const areaDonat = document.getElementById("area-topping-donat");
+
+      if (produk.tipeModal === "donat" || produk.tipeModal === "donat-abon") {
+        areaBrownies.style.display = "none";
+        const tanpaToppingManis = produk.tipeModal === "donat-abon" || produk.grup === "donat-abon";
+        areaDonat.style.display = tanpaToppingManis ? "none" : "block";
+        if (!tanpaToppingManis) {
+          renderChips("modal-donat-glaze", rasaGlazeDonat, pilihanGlazeDonat);
+          renderChips("modal-donat-topping", toppingDonat, pilihanToppingDonat);
+        }
+      } else {
+        areaDonat.style.display = "none";
+        areaBrownies.style.display = "block";
+        renderChips("modal-topping-free", toppingFreeBrownies, pilihanFree);
+        renderChips("modal-glaze-list", varianGlazeBrownies, pilihanFree);
+        renderChips("modal-topping-paid", toppingPaidBrownies, pilihanPaid);
+      }
+
+      document.getElementById("modal-produk").classList.add("open");
+    }
+
+    function renderChips(containerId, list, targetSet) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = "";
+      list.forEach((nama) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = nama;
+        btn.onclick = () => {
+          if (targetSet.has(nama)) {
+            targetSet.delete(nama);
+            btn.classList.remove("selected");
+          } else {
+            targetSet.add(nama);
+            btn.classList.add("selected");
+          }
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function ubahQty(delta) {
+      qtyAktif = Math.max(1, qtyAktif + delta);
+      document.getElementById("modal-qty").textContent = qtyAktif;
+    }
+
+    function bukaModalPricelist() {
+      document.getElementById("modal-pricelist").classList.add("open");
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function tambahKeKeranjang() {
+      const ucapan = document.getElementById("input-ucapan").value.trim();
+      if (produkAktif.tipeModal === "brownies-custom" && !ucapan) {
+        alert("Silakan isi tulisan ucapan pada kue terlebih dahulu.");
+        return;
+      }
+
+      const catatan = document.getElementById("input-catatan").value.trim();
+      const tambahanPaid = pilihanPaid.size * configToko.hargaToppingBrowniesPaid;
+      const hargaFinal = hargaSatuanAktif + tambahanPaid;
+      const judulItem = namaVarianAktif ? `${produkAktif.nama} (${namaVarianAktif})` : produkAktif.nama;
+
+      let detailParts = [];
+      if (ucapan) detailParts.push(`Ucapan: "${ucapan}"`);
+      if (pilihanFree.size > 0 || pilihanPaid.size > 0) {
+        const listTop = [
+          ...Array.from(pilihanFree),
+          ...Array.from(pilihanPaid).map((t) => `${t} (+Extra)`)
+        ];
+        detailParts.push(`Topping: ${listTop.join(", ")}`);
+      }
+      if (pilihanGlazeDonat.size > 0) {
+        detailParts.push(`Glaze: ${Array.from(pilihanGlazeDonat).join(", ")}`);
+      }
+      if (pilihanToppingDonat.size > 0) {
+        detailParts.push(`Topping: ${Array.from(pilihanToppingDonat).join(", ")}`);
+      }
+      if (catatan) detailParts.push(`Catatan: ${catatan}`);
+
+      keranjang.push({
+        nama: judulItem,
+        qty: qtyAktif,
+        hargaSatuan: hargaFinal,
+        subtotal: hargaFinal * qtyAktif,
+        keterangan: detailParts.length > 0 ? detailParts.join(" • ") : "Sesuai foto katalog"
+      });
+
+      tutupModal("modal-produk");
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("cart-bar");
+      if (keranjang.length === 0) {
+        bar.classList.remove("active");
+        return;
+      }
+      const totalItem = keranjang.reduce((sum, item) => sum + item.qty, 0);
+      const totalHarga = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+
+      document.getElementById("cart-count-text").textContent = `${totalItem} Item di Keranjang`;
+      document.getElementById("cart-total-text").textContent = `Total: ${formatRupiah(totalHarga)}`;
+      bar.classList.add("active");
+    }
+
+    function bukaModalCheckout() {
+      setDefaultTanggalBesok();
+      renderIsiKeranjang();
+      renderPilihanPembayaran();
+      document.getElementById("modal-checkout").classList.add("open");
+    }
+
+    function renderIsiKeranjang() {
+      const container = document.getElementById("cart-items-container");
+      if (keranjang.length === 0) {
+        tutupModal("modal-checkout");
+        return;
+      }
+
+      container.innerHTML = keranjang.map((item, idx) => `
+        <div class="cart-item-row">
+          <div>
+            <strong>${item.qty}x ${item.nama}</strong>
+            <small>${item.keterangan}</small>
+          </div>
+          <div style="text-align: right;">
+            <strong>${formatRupiah(item.subtotal)}</strong>
+            <button type="button" class="btn-hapus" onclick="hapusItem(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+
+      const totalHarga = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+      document.getElementById("checkout-grand-total").textContent = formatRupiah(totalHarga);
+    }
+
+    function hapusItem(index) {
+      keranjang.splice(index, 1);
+      updateCartBar();
+      renderIsiKeranjang();
+    }
+
+    function toggleAlamat() {
+      const metode = document.getElementById("input-pengiriman").value;
+      document.getElementById("group-alamat").style.display =
+        metode.includes("Kirim") ? "block" : "none";
+    }
+
+    function buildPaymentDetailHtml(aktif, imgId) {
+      let html = `<strong>${aktif.judul}</strong><br><div>${aktif.deskripsi}</div>`;
+      if (aktif.gambarQris) {
+        html += `<img src="${aktif.gambarQris}" alt="QRIS" class="qris-preview" id="${imgId}" />`;
+      }
+      if (aktif.nomorSalin) {
+        html += `<button type="button" class="btn-copy" onclick="salinTeks('${aktif.nomorSalin}', this)">Salin Nomor</button>`;
+      }
+      return html;
+    }
+
+    function renderPublicPayment() {
+      const wrap = document.getElementById("public-pay-tabs");
+      const box = document.getElementById("public-pay-box");
+      if (!wrap || !box) return;
+
+      wrap.innerHTML = "";
+      metodePembayaran.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "public-pay-btn" + (m.id === metodeBayarAktif ? " active" : "");
+        btn.textContent = m.label;
+        btn.onclick = () => {
+          metodeBayarAktif = m.id;
+          renderPublicPayment();
+        };
+        wrap.appendChild(btn);
+      });
+
+      const aktif = metodePembayaran.find((m) => m.id === metodeBayarAktif);
+      box.innerHTML = buildPaymentDetailHtml(aktif, "public-qris-img");
+
+      const qrisImg = document.getElementById("public-qris-img");
+      if (qrisImg) {
+        qrisImg.onerror = () => {
+          qrisImg.onerror = null;
+          qrisImg.src = qrisFallbackBase64;
+        };
+      }
+    }
+
+    function renderPilihanPembayaran() {
+      const wrap = document.getElementById("pay-options");
+      wrap.innerHTML = "";
+
+      metodePembayaran.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "pay-option" + (m.id === metodeBayarAktif ? " active" : "");
+        div.textContent = m.label;
+        div.onclick = () => {
+          metodeBayarAktif = m.id;
+          renderPilihanPembayaran();
+          renderPublicPayment();
+        };
+        wrap.appendChild(div);
+      });
+
+      const aktif = metodePembayaran.find((m) => m.id === metodeBayarAktif);
+      const detailBox = document.getElementById("pay-detail-box");
+      detailBox.innerHTML = buildPaymentDetailHtml(aktif, "qris-img-el");
+
+      const qrisImg = document.getElementById("qris-img-el");
+      if (qrisImg) {
+        qrisImg.onerror = () => {
+          qrisImg.onerror = null;
+          qrisImg.src = qrisFallbackBase64;
+        };
+      }
+    }
+
+    function salinTeks(teks, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).catch(() => fallbackCopy(teks));
+      } else {
+        fallbackCopy(teks);
+      }
+      const asli = btn.textContent;
+      btn.textContent = "Tersalin";
+      setTimeout(() => (btn.textContent = asli), 1500);
+    }
+
+    function fallbackCopy(teks) {
+      const area = document.createElement("textarea");
+      area.value = teks;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+
+    function kirimPesananWhatsApp() {
+      const nama = document.getElementById("input-nama").value.trim();
+      if (!nama) {
+        alert("Silakan isi Nama Pemesan terlebih dahulu.");
+        return;
+      }
+
+      const tanggal = document.getElementById("input-tanggal").value;
+      if (!tanggal) {
+        alert("Silakan pilih Tanggal Ambil / Kirim terlebih dahulu.");
+        return;
+      }
+
+      const pengiriman = document.getElementById("input-pengiriman").value;
+      const alamat = document.getElementById("input-alamat").value.trim();
+      if (pengiriman.includes("Kirim") && !alamat) {
+        alert("Silakan isi Alamat Pengiriman.");
+        return;
+      }
+
+      const bayarObj = metodePembayaran.find((m) => m.id === metodeBayarAktif);
+      const totalHarga = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+
+      const rincianItem = keranjang
+        .map((item, i) => `${i + 1}. ${item.nama} (${item.qty}x) — ${formatRupiah(item.subtotal)}\n   ${item.keterangan}`)
+        .join("\n");
+
+      let pesan = `Halo ${configToko.namaToko}, saya mau pesan / keep H-1:\n\n`;
+      pesan += `Nama: *${nama}*\n`;
+      pesan += `Tanggal Ambil/Kirim: *${tanggal}*\n`;
+      pesan += `Pengambilan: ${pengiriman}\n`;
+      if (pengiriman.includes("Kirim")) {
+        pesan += `Alamat: ${alamat}\n`;
+      }
+      pesan += `\n*Detail Pesanan:*\n${rincianItem}\n\n`;
+      pesan += `Total: *${formatRupiah(totalHarga)}*\n`;
+      pesan += `Pembayaran: *${bayarObj.label}*\n\n`;
+      pesan += bayarObj.id === "cod"
+        ? `Mohon dicatat ya kak, pembayaran tunai saat diterima.`
+        : `Mohon dicatat ya kak, berikut saya lampirkan bukti pembayarannya.`;
+
+      window.open(`https://wa.me/${configToko.whatsappNomor}?text=${encodeURIComponent(pesan)}`, "_blank");
+    }
+
+    renderKatalog();
+    renderPublicPayment();
+    muatProdukDariGoogleSheet();
+
+    document.getElementById("footer-info").innerHTML = `
+      <div><strong>${configToko.namaToko}</strong> • ${configToko.alamat}</div>
+      <div>
+        Instagram: <a href="https://instagram.com/${configToko.instagram.replace('@', '')}" target="_blank">${configToko.instagram}</a>
+        &nbsp;|&nbsp;
+        WhatsApp: <a href="https://wa.me/${configToko.whatsappNomor}" target="_blank">${configToko.whatsappTampil}</a>
+      </div>
+    `;
+
+    (function initCursorBlob() {
+      const blob = document.getElementById("cursor-blob");
+      if (!blob || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+      let targetX = -100, targetY = -100;
+      let currentX = -100, currentY = -100;
+
+      window.addEventListener("mousemove", (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      }, { passive: true });
+
+      document.addEventListener("mouseover", (e) => {
+        if (e.target.closest("button, a, .menu-card, .pay-option, .public-pay-btn")) {
+          blob.classList.add("hovering");
+        } else {
+          blob.classList.remove("hovering");
+        }
+      });
+
+      function animateBlob() {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+        const offset = blob.classList.contains("hovering") ? 22 : 13;
+        blob.style.transform = `translate3d(${currentX - offset}px, ${currentY - offset}px, 0)`;
+        requestAnimationFrame(animateBlob);
+      }
+      requestAnimationFrame(animateBlob);
+    })();
+  </script>
+</body>
+</html>
