@@ -174,7 +174,7 @@
       flex-wrap: wrap;
       gap: 6px 22px;
       border-bottom: 1px solid var(--border-hairline);
-      padding: 18px 12px 0;
+      padding: 20px 12px 0;
       margin-bottom: 34px;
     }
 
@@ -843,6 +843,130 @@
       background: #17462c;
     }
 
+    /* Struk / Nota Pesanan Digital */
+    .receipt-paper {
+      background: #fffdf9;
+      border: 1px solid var(--border-hairline);
+      padding: 20px 18px;
+      position: relative;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    .receipt-head {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-hairline);
+      margin-bottom: 12px;
+    }
+
+    .receipt-head h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .receipt-head p {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .receipt-meta {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-hairline);
+      font-size: 12px;
+    }
+
+    .receipt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .receipt-meta-row span:first-child {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .receipt-meta-row strong,
+    .receipt-meta-row span:last-child {
+      text-align: right;
+    }
+
+    .receipt-items {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-hairline);
+    }
+
+    .receipt-item {
+      margin-bottom: 8px;
+    }
+
+    .receipt-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .receipt-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .receipt-item-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      padding-top: 4px;
+    }
+
+    .receipt-foot {
+      text-align: center;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-receipt-sec {
+      padding: 11px 10px;
+      border: 1px solid var(--ink-primary);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-receipt-sec:hover {
+      background: var(--ink-primary);
+      color: #fffdf9;
+    }
+
     /* Custom Cursor Blob (Desktop Only) */
     .cursor-blob {
       display: none;
@@ -869,6 +993,24 @@
         width: 44px;
         height: 44px;
         background: rgba(124, 63, 35, 0.14);
+      }
+    }
+
+    /* Print Struk Only */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receipt-printable, #receipt-printable * {
+        visibility: visible;
+      }
+      #receipt-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        padding: 12px;
       }
     }
   </style>
@@ -1087,13 +1229,13 @@
         <label>Pengambilan / Pengiriman</label>
         <select id="input-pengiriman" class="form-select" onchange="toggleAlamat()">
           <option value="Ambil Sendiri (Singopadu, Canggu, Jetis, Mojokerto)">Ambil Sendiri di Rumah Produksi (Singopadu, Canggu)</option>
-          <option value="Kirim / Delivery">Kirim ke Alamat (Ongkir menyesuaikan jarak)</option>
+          <option value="Kirim / Delivery (Ongkir menyesuaikan jarak)">Kirim ke Alamat (Ongkir menyesuaikan jarak)</option>
         </select>
       </div>
 
       <div class="form-group" id="group-alamat" style="display: none;">
-        <label>Alamat Lengkap Pengiriman</label>
-        <input type="text" id="input-alamat" class="form-input" placeholder="Nama jalan, desa/kelurahan, patokan..." />
+        <label>Alamat Pengiriman *</label>
+        <input type="text" id="input-alamat" class="form-input" placeholder="Desa / Kecamatan / Patokan alamat..." />
       </div>
 
       <div class="form-group">
@@ -1107,7 +1249,40 @@
         <span id="checkout-grand-total">Rp 0</span>
       </div>
 
-      <button class="btn-submit wa" onclick="kirimPesananWhatsApp()">Kirim Pesanan ke WhatsApp</button>
+      <button class="btn-submit wa" onclick="prosesPesananDanStruk()">Buat Struk & Kirim ke WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: STRUK PESANAN DIGITAL -->
+  <div class="modal-overlay" id="modal-struk">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Struk Pesanan Digital</h3>
+        <button class="btn-close" onclick="tutupModal('modal-struk')">&times;</button>
+      </div>
+
+      <div class="receipt-paper" id="receipt-printable">
+        <div class="receipt-head">
+          <h4>D'Jiwa Cake & Cookies</h4>
+          <p>Singopadu, Canggu, Jetis, Mojokerto<br>WA: 088991173061 • IG: @djiwa.cake_</p>
+        </div>
+        <div class="receipt-meta" id="receipt-meta"></div>
+        <div class="receipt-items" id="receipt-items"></div>
+        <div class="receipt-total-row">
+          <span>TOTAL TAGIHAN</span>
+          <span id="receipt-total">Rp 0</span>
+        </div>
+        <div class="receipt-foot">
+          Terima kasih telah memesan di D'Jiwa Cake & Cookies.<br>
+          Simpan struk ini sebagai bukti Keep H-1 Anda.
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="btn-receipt-sec" onclick="unduhStrukPng()">Simpan Gambar (PNG)</button>
+        <button type="button" class="btn-receipt-sec" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+      <button type="button" class="btn-submit wa" onclick="bukaLinkWaStruk()">Kirim Rincian ke WhatsApp</button>
     </div>
   </div>
 
@@ -1631,6 +1806,7 @@
     let pilihanToppingDonat = new Set();
     let metodeBayarAktif = metodePembayaran[0].id;
     let kategoriAktif = "semua";
+    let strukTerakhir = null;
 
     const formatRupiah = (angka) => "Rp " + angka.toLocaleString("id-ID");
 
@@ -2039,8 +2215,8 @@
         </div>
       `).join("");
 
-      const totalHarga = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
-      document.getElementById("checkout-grand-total").textContent = formatRupiah(totalHarga);
+      const grandTotal = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+      document.getElementById("checkout-grand-total").textContent = formatRupiah(grandTotal);
     }
 
     function hapusItem(index) {
@@ -2147,7 +2323,26 @@
       document.body.removeChild(area);
     }
 
-    function kirimPesananWhatsApp() {
+    function buatNomorOrder() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const rnd = String(Math.floor(100 + Math.random() * 900));
+      return `DJW-${dd}${mm}-${rnd}`;
+    }
+
+    function formatWaktuSekarang() {
+      const now = new Date();
+      return now.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }) + " WIB";
+    }
+
+    function prosesPesananDanStruk() {
       const nama = document.getElementById("input-nama").value.trim();
       if (!nama) {
         alert("Silakan isi Nama Pemesan terlebih dahulu.");
@@ -2168,27 +2363,264 @@
       }
 
       const bayarObj = metodePembayaran.find((m) => m.id === metodeBayarAktif);
-      const totalHarga = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+      const grandTotal = keranjang.reduce((sum, item) => sum + item.subtotal, 0);
+      const noOrder = buatNomorOrder();
+      const waktuBuat = formatWaktuSekarang();
 
-      const rincianItem = keranjang
+      strukTerakhir = {
+        noOrder,
+        waktuBuat,
+        nama,
+        tanggal,
+        pengiriman,
+        alamat: pengiriman.includes("Kirim") ? alamat : "",
+        metodeBayar: bayarObj,
+        items: keranjang.map((item) => ({ ...item })),
+        grandTotal
+      };
+
+      renderModalStruk(strukTerakhir);
+      tutupModal("modal-checkout");
+      document.getElementById("modal-struk").classList.add("open");
+      bukaLinkWaStruk();
+    }
+
+    function renderModalStruk(data) {
+      const metaEl = document.getElementById("receipt-meta");
+      metaEl.innerHTML = `
+        <div class="receipt-meta-row"><span>No. Order</span><strong>#${data.noOrder}</strong></div>
+        <div class="receipt-meta-row"><span>Waktu Pesan</span><span>${data.waktuBuat}</span></div>
+        <div class="receipt-meta-row"><span>Pemesan</span><strong>${data.nama}</strong></div>
+        <div class="receipt-meta-row"><span>Tanggal Ambil/Kirim</span><strong>${data.tanggal}</strong></div>
+        <div class="receipt-meta-row"><span>Pengambilan</span><span>${data.pengiriman.includes("Kirim") ? "Kirim / Delivery" : "Ambil Sendiri"}</span></div>
+        ${data.alamat ? `<div class="receipt-meta-row"><span>Alamat</span><span>${data.alamat}</span></div>` : ""}
+        <div class="receipt-meta-row"><span>Pembayaran</span><strong>${data.metodeBayar.label}</strong></div>
+      `;
+
+      const itemsEl = document.getElementById("receipt-items");
+      itemsEl.innerHTML = data.items.map((item) => `
+        <div class="receipt-item">
+          <div class="receipt-item-top">
+            <span>${item.qty}x ${item.nama}</span>
+            <span>${formatRupiah(item.subtotal)}</span>
+          </div>
+          <div class="receipt-item-sub">${item.keterangan}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("receipt-total").textContent = formatRupiah(data.grandTotal);
+    }
+
+    function bukaLinkWaStruk() {
+      if (!strukTerakhir) return;
+      const d = strukTerakhir;
+      const rincianItem = d.items
         .map((item, i) => `${i + 1}. ${item.nama} (${item.qty}x) — ${formatRupiah(item.subtotal)}\n   ${item.keterangan}`)
         .join("\n");
 
       let pesan = `Halo ${configToko.namaToko}, saya mau pesan / keep H-1:\n\n`;
-      pesan += `Nama: *${nama}*\n`;
-      pesan += `Tanggal Ambil/Kirim: *${tanggal}*\n`;
-      pesan += `Pengambilan: ${pengiriman}\n`;
-      if (pengiriman.includes("Kirim")) {
-        pesan += `Alamat: ${alamat}\n`;
+      pesan += `No. Order: *#${d.noOrder}*\n`;
+      pesan += `Nama: *${d.nama}*\n`;
+      pesan += `Tanggal Ambil/Kirim: *${d.tanggal}*\n`;
+      pesan += `Pengambilan: ${d.pengiriman}\n`;
+      if (d.alamat) {
+        pesan += `Alamat: ${d.alamat}\n`;
       }
       pesan += `\n*Detail Pesanan:*\n${rincianItem}\n\n`;
-      pesan += `Total: *${formatRupiah(totalHarga)}*\n`;
-      pesan += `Pembayaran: *${bayarObj.label}*\n\n`;
-      pesan += bayarObj.id === "cod"
+      pesan += `Total: *${formatRupiah(d.grandTotal)}*\n`;
+      pesan += `Pembayaran: *${d.metodeBayar.label}*\n\n`;
+      pesan += d.metodeBayar.id === "cod"
         ? `Mohon dicatat ya kak, pembayaran tunai saat diterima.`
-        : `Mohon dicatat ya kak, berikut saya lampirkan bukti pembayarannya.`;
+        : `Mohon dicatat ya kak, berikut saya lampirkan struk & bukti pembayarannya.`;
 
       window.open(`https://wa.me/${configToko.whatsappNomor}?text=${encodeURIComponent(pesan)}`, "_blank");
+    }
+
+    function bungkusTeksCanvas(ctx, teks, maxWidth) {
+      const kata = teks.split(" ");
+      const baris = [];
+      let barisAktif = "";
+
+      for (let i = 0; i < kata.length; i++) {
+        const uji = barisAktif ? barisAktif + " " + kata[i] : kata[i];
+        if (ctx.measureText(uji).width > maxWidth && barisAktif) {
+          baris.push(barisAktif);
+          barisAktif = kata[i];
+        } else {
+          barisAktif = uji;
+        }
+      }
+      if (barisAktif) baris.push(barisAktif);
+      return baris;
+    }
+
+    function unduhStrukPng() {
+      if (!strukTerakhir) return;
+      const d = strukTerakhir;
+
+      const scale = 2;
+      const width = 420;
+      const pad = 26;
+      const contentWidth = width - pad * 2;
+
+      const tempCanvas = document.createElement("canvas");
+      const tctx = tempCanvas.getContext("2d");
+
+      // Hitung tinggi dinamis
+      let y = 34;
+      y += 66; // Header toko
+
+      const metaRows = [
+        ["No. Order", `#${d.noOrder}`],
+        ["Waktu Pesan", d.waktuBuat],
+        ["Pemesan", d.nama],
+        ["Tgl Ambil/Kirim", d.tanggal],
+        ["Pengambilan", d.pengiriman.includes("Kirim") ? "Kirim / Delivery" : "Ambil Sendiri"]
+      ];
+      if (d.alamat) metaRows.push(["Alamat", d.alamat]);
+      metaRows.push(["Pembayaran", d.metodeBayar.label]);
+
+      tctx.font = "12px sans-serif";
+      metaRows.forEach(([, val]) => {
+        const lines = bungkusTeksCanvas(tctx, val, contentWidth - 115);
+        y += lines.length * 18 + 4;
+      });
+      y += 22;
+
+      d.items.forEach((item) => {
+        tctx.font = "bold 13px sans-serif";
+        const titleLines = bungkusTeksCanvas(tctx, `${item.qty}x ${item.nama}`, contentWidth - 95);
+        tctx.font = "11.5px sans-serif";
+        const descLines = bungkusTeksCanvas(tctx, item.keterangan, contentWidth);
+        y += titleLines.length * 18 + descLines.length * 16 + 12;
+      });
+
+      y += 92; // Total & footer
+      const height = y;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // Background kertas krem hangat
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, width, height);
+
+      // Bingkai garis tipis
+      ctx.strokeStyle = "#dfd6ca";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(10, 10, width - 20, height - 20);
+
+      let curY = 38;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#241712";
+      ctx.font = "bold 21px Georgia, serif";
+      ctx.fillText("D'Jiwa Cake & Cookies", width / 2, curY);
+
+      curY += 18;
+      ctx.fillStyle = "#68554c";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("Singopadu, Canggu, Jetis, Mojokerto", width / 2, curY);
+
+      curY += 15;
+      ctx.fillText("WA: 088991173061 • IG: @djiwa.cake_", width / 2, curY);
+
+      curY += 16;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, curY);
+      ctx.lineTo(width - pad, curY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      curY += 20;
+      metaRows.forEach(([label, val]) => {
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#68554c";
+        ctx.font = "12px sans-serif";
+        ctx.fillText(label, pad, curY);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#241712";
+        ctx.font = label === "No. Order" || label === "Pemesan" || label === "Pembayaran" ? "bold 12px sans-serif" : "12px sans-serif";
+        const lines = bungkusTeksCanvas(ctx, val, contentWidth - 115);
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, width - pad, curY + idx * 18);
+        });
+        curY += lines.length * 18 + 4;
+      });
+
+      curY += 6;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, curY);
+      ctx.lineTo(width - pad, curY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      curY += 20;
+      d.items.forEach((item) => {
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#241712";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(formatRupiah(item.subtotal), width - pad, curY);
+
+        ctx.textAlign = "left";
+        const titleLines = bungkusTeksCanvas(ctx, `${item.qty}x ${item.nama}`, contentWidth - 95);
+        titleLines.forEach((line, idx) => {
+          ctx.fillText(line, pad, curY + idx * 18);
+        });
+        curY += titleLines.length * 18;
+
+        ctx.fillStyle = "#68554c";
+        ctx.font = "11.5px sans-serif";
+        const descLines = bungkusTeksCanvas(ctx, item.keterangan, contentWidth);
+        descLines.forEach((line, idx) => {
+          ctx.fillText(line, pad, curY + idx * 16);
+        });
+        curY += descLines.length * 16 + 12;
+      });
+
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, curY);
+      ctx.lineTo(width - pad, curY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      curY += 24;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#241712";
+      ctx.font = "bold 14px sans-serif";
+      ctx.fillText("TOTAL TAGIHAN", pad, curY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#7c3f23";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(formatRupiah(d.grandTotal), width - pad, curY);
+
+      curY += 20;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, curY);
+      ctx.lineTo(width - pad, curY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      curY += 20;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#68554c";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("Terima kasih telah memesan di D'Jiwa Cake & Cookies.", width / 2, curY);
+      curY += 15;
+      ctx.fillText("Simpan struk ini sebagai bukti Keep H-1 Anda.", width / 2, curY);
+
+      const link = document.createElement("a");
+      link.download = `Struk-${d.noOrder}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
     }
 
     renderKatalog();
